@@ -1,4 +1,32 @@
 # NEBULA-OS-
+# NEBULA OS - Personal Development Archive
+
+This repository contains my individual contributions and development work for the NEBULA OS project.
+
+## Purpose
+To maintain a transparent record of my original implementations, development progress, and individual technical contributions.
+
+## Contents
+- Kernel development
+- Global Descriptor Table (GDT)
+- Interrupt Descriptor Table (IDT)
+- Physical Memory Manager (PMM)
+- VGA Text Mode
+- Shell and CLI development
+
+## Note
+This repository serves as a personal development archive. The main integrated project is maintained separately in the team repository.
+
+**Developer:** Aviral Pandey
+
+
+
+
+
+
+
+
+
 
 A small 32-bit x86 hobby kernel: VGA text output, GDT, IDT/exception handling, and a bitmap Physical Memory Manager.
 
@@ -150,3 +178,16 @@ Also exercised ad hoc on throw-away copies (not in the repo): the `mem_upper` fa
 * Free a frame only after unmapping it everywhere; `pmm_free_page` reports double frees but cannot know about mappings.
 * The page-fault vector (14) currently goes to the generic handler in `kernel.c`, which prints and halts.
 * Keep paging code in separate files (e.g. `vmm.c`, `vmm.h`); `pmm.c` has no dependency on it.
+
+
+
+
+
+
+
+
+
+
+
+
+
