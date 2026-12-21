@@ -1,0 +1,31 @@
+make --no-print-directory BUILD=build/selftest \
+    KERNEL_SRC="kernel.c gdt.c idt.c pmm.c pmm_test.c" \
+    EXTRA_CFLAGS="-DPMM_SELFTEST" build/selftest/nebula.elf
+make[1]: 'build/selftest/nebula.elf' is up to date.
+timeout 60 qemu-system-i386 -kernel build/selftest/nebula.elf -display none -no-reboot -device isa-debug-exit,iobase=0xf4,iosize=0x04 \
+    -serial file:build/selftest/serial.log -m 128M ; echo "qemu exit status: $?" > build/selftest/status.txt
+NEBULA OS booting...
+GDT loaded
+IDT loaded
+PMM initialised
+  total:    32736 pages (127 MiB)
+  free:     32373 pages (126 MiB)
+  used:     363 pages (1 MiB)
+  reserved: 363 pages (1 MiB)
+
+=== PMM SELFTEST ===
+[PASS] TEST 1: initialize PMM
+[PASS] TEST 2: allocate one page
+[PASS] TEST 3: allocate five pages
+[PASS] TEST 4: multiple allocations return unique addresses
+[PASS] TEST 5: free allocated pages
+[PASS] TEST 6: free/used counters match baseline
+[PASS] TEST 7: allocate, free, and allocate the same page again
+[PASS] TEST 8: double free is detected and harmless
+[PASS] TEST 9: invalid and unaligned frees are rejected
+[PASS] TEST 10: exhaust memory and fail safely
+[PASS] TEST 11: reserved memory is never allocated
+[PASS] TEST 12: allocation and free do not corrupt other memory
+=== PMM SELFTEST: 12 passed, 0 failed ===
+qemu exit status: 33
+RESULT: PMM SELFTEST PASSED

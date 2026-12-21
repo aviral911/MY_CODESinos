@@ -1,0 +1,8 @@
+qemu-system-i386: terminating on signal 15 from pid 1979 (timeout)
+[PASS] TEST_DIV0 -> Divide Error
+qemu-system-i386: terminating on signal 15 from pid 1990 (timeout)
+[PASS] TEST_GPF -> General Protection Fault
+qemu-system-i386: terminating on signal 15 from pid 2000 (timeout)
+[PASS] TEST_INT3 -> Breakpoint
+qemu-system-i386: terminating on signal 15 from pid 2012 (timeout)
+[PASS] TEST_UD2 -> Invalid Opcode

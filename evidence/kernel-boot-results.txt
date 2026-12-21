@@ -1,0 +1,10 @@
+qemu-system-i386 -kernel build/nebula.elf -serial stdio
+NEBULA OS booting...
+GDT loaded
+IDT loaded
+PMM initialised
+  total:    32736 pages (127 MiB)
+  free:     32408 pages (126 MiB)
+  used:     328 pages (1 MiB)
+  reserved: 328 pages (1 MiB)
+Kernel running OK
